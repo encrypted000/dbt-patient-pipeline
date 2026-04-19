@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Raw data loaded into the patient_pipeline database
+    tables:
+      - name: patients
+        description: Raw patient records
+      - name: visits
+        description: Raw hospital visit records
+      - name: lab_results
+        description: Raw laboratory test results

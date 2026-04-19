@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: stg_patients
+    description: "{{doc('stg_patients')}}"
+    columns:
+      - name: patient_id
+        description: Unique surrogate key for each patient record
+        tests:
+          - unique
+          - not_null
+
+      - name: nhs_number
+        description: The patient's 10-digit NHS number. Must be unique across all patients.
+        tests:
+          - unique
+          - not_null
+
+      - name: first_name
+        description: Patient's first name as recorded at registration
+
+      - name: last_name
+        description: Patient's last name as recorded at registration
+
+      - name: date_of_birth
+        description: Patient's date of birth in YYYY-MM-DD format
+
+      - name: gender
+        description: Patient's gender. Standardised to title case.
+        tests:
+          - accepted_values:
+              values: ['Male', 'Female', 'Other', 'Unknown']
+
+      - name: postcode
+        description: Patient's home postcode. Standardised to uppercase.
+
+      - name: registered_gp
+        description: Name of the patient's registered GP practice
+
+      - name: created_at
+        description: Timestamp when the record was first created in the source system
+
+  - name: stg_visits
+    description: "{{doc('stg_visits')}}"
+    columns:
+      - name: visit_id
+        description: Unique identifier for each hospital visit
+        tests:
+          - unique
+          - not_null
+
+      - name: patient_id
+        description: Foreign key linking to stg_patients
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_patients')
+              field: patient_id
+
+      - name: hospital_code
+        description: Short code identifying the hospital (e.g. RBD, QA, SGH)
+
+      - name: visit_date
+        description: Date the patient attended the hospital
+
+      - name: diagnosis_code
+        description: ICD-10 diagnosis code recorded at the visit
+
+      - name: consultant
+        description: Name of the consultant responsible for the visit
+
+      - name: discharge_date
+        description: Date the patient was discharged. Null if still admitted.
+
+  - name: stg_lab_results
+    description: "{{doc('stg_lab_results')}}"
+    columns:
+      - name: result_id
+        description: Unique identifier for each lab result
+        tests:
+          - unique
+          - not_null
+
+      - name: patient_id
+        description: Foreign key linking to stg_patients
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_patients')
+              field: patient_id
+
+      - name: visit_id
+        description: Foreign key linking to stg_visits
+
+      - name: test_name
+        description: Name of the lab test (e.g. eGFR, Creatinine)
+
+      - name: test_value
+        description: Numeric result value of the lab test
+
+      - name: test_unit
+        description: Unit of measurement for the test result (e.g. mL/min, umol/L)
+
+      - name: tested_at
+        description: Timestamp when the lab test was performed

@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: mart_patient_summary
+    description: >
+      Patient-level summary combining demographic information with visit history.
+      One row per patient. Final reporting layer — suitable for direct use in 
+      Power BI or Streamlit dashboards.
+    columns:
+      - name: patient_id
+        description: Unique patient identifier
+        tests:
+          - unique
+          - not_null
+
+      - name: nhs_number
+        description: Patient NHS number
+
+      - name: total_visits
+        description: Total number of hospital visits recorded for this patient
+
+      - name: first_visit_date
+        description: Date of the patient's earliest recorded visit
+
+      - name: last_visit_date
+        description: Date of the patient's most recent visit
+
+  - name: mart_lab_results
+    description: >
+      Enriched lab results joined with patient and visit information.
+      One row per lab test result. Used for clinical trend analysis.
+    columns:
+      - name: result_id
+        description: Unique identifier for each lab result
+        tests:
+          - unique
+          - not_null
+
+      - name: nhs_number
+        description: NHS number of the patient the result belongs to
+
+      - name: test_name
+        description: Name of the lab test performed
+
+      - name: test_value
+        description: Numeric result of the lab test
+
+      - name: diagnosis_code
+        description: ICD-10 code from the associated visit
