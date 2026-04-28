@@ -12,6 +12,7 @@ renamed as (
         lower(gender) as gender,
         upper(postcode) as postcode
     from source
+    where nhs_number = {{ clean_nhs_number('nhs_number') }}
 )
 select * from renamed
 

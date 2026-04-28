@@ -3,11 +3,21 @@ version: 2
 sources:
   - name: raw
     schema: raw
-    description: Raw data loaded into the patient_pipeline database
     tables:
       - name: patients
-        description: Raw patient records
+        loaded_at_field: created_at
+        freshness:
+          warn_after: {count: 12, period: hour}
+          error_after: {count: 24, period: hour}
+
       - name: visits
-        description: Raw hospital visit records
+        loaded_at_field: created_at
+        freshness:
+          warn_after: {count: 12, period: hour}
+          error_after: {count: 24, period: hour}
+
       - name: lab_results
-        description: Raw laboratory test results
+        loaded_at_field: created_at
+        freshness:
+          warn_after: {count: 6, period: hour}
+          error_after: {count: 12, period: hour}

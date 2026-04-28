@@ -29,7 +29,7 @@ models:
         description: Patient's gender. Standardised to title case.
         tests:
           - accepted_values:
-              values: ['Male', 'Female', 'Other', 'Unknown']
+              values: ['male', 'female', 'other', 'unknown']
 
       - name: postcode
         description: Patient's home postcode. Standardised to uppercase.

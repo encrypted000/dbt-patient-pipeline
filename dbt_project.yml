@@ -35,3 +35,12 @@ models:
       +materialized: view #Everything in staging/ → create as a view
     marts:
       +materialized: table #Everything in marts/ → create as a table
+
+seeds:
+  patients_pipeline:
+    +schema: reference_data
+    hospital_codes:
+      +column_types:
+        hospital_code: varchar(10)
+        hospital_name: varchar(100)
+        region: varchar(50)
